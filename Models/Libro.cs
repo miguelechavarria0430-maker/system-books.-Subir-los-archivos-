@@ -11,6 +11,7 @@ public class Libro
     public string Autor { get; set; }
     public string ISBN { get; set; }
     public int AnioPublicacion { get; set; }
+    public string Categoria { get; set; }
     public bool Disponible { get; set; }
 
     public Libro()
@@ -18,16 +19,18 @@ public class Libro
         Titulo = string.Empty;
         Autor = string.Empty;
         ISBN = string.Empty;
+        Categoria = string.Empty;
         Disponible = true;
     }
 
-    public Libro(int id, string titulo, string autor, string isbn, int anioPublicacion)
+    public Libro(int id, string titulo, string autor, string isbn, int anioPublicacion, string categoria = "")
     {
         Id = id;
         Titulo = titulo;
         Autor = autor;
         ISBN = isbn;
         AnioPublicacion = anioPublicacion;
+        Categoria = categoria;
         Disponible = true;
     }
 
@@ -43,6 +46,7 @@ public class Libro
                $"Autor: {Autor}\n" +
                $"ISBN: {ISBN}\n" +
                $"Año de publicación: {AnioPublicacion}\n" +
+               $"Categoría: {Categoria}\n" +
                $"Disponible: {(Disponible ? "Sí" : "No")}";
     }
 
