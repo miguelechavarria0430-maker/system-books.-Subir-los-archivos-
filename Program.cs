@@ -386,28 +386,30 @@ class Program
         Pause("Año actualizado. (La categoría no existe aún en el modelo Libro.)");
     }
 
-    static void DeleteBook()
+  static void DeleteBook()
+{
+    Header("Eliminar libro");
+    Libro? libro = AskBookById();
+    if (libro == null) return;
+
+    if (!libro.Disponible)
     {
-        Header("Eliminar libro");
-        Libro? libro = AskBookById();
-        if (libro == null) return;
-
-        if (!libro.Disponible)
-        {
-            Pause("No se puede eliminar: el libro está prestado.");
-            return;
-        }
-
-        if (AskYesNo($"¿Eliminar '{libro.Titulo}'?"))
-        {
-            libroService.EliminarLibro(libro.Id);
-            Pause("Libro eliminado.");
-        }
-        else
-        {
-            Pause("Operación cancelada.");
-        }
+        Pause("No se puede eliminar: el libro está prestado.");
+        return;
     }
+
+    if (AskYesNo($"¿Eliminar '{libro.Titulo}'?"))
+    {
+        if (libroService.EliminarLibro(libro.Id))
+            Pause("Libro eliminado correctamente.");
+        else
+            Pause("No se pudo eliminar el libro.");
+    }
+    else
+    {
+        Pause("Operación cancelada.");
+    }
+}
 
     // ==============================
     // 2) MENU DE USUARIOS
@@ -787,30 +789,32 @@ class Program
     }
 
     static void DeleteLoan()
+{
+    Header("Eliminar préstamo");
+    Console.WriteLine("Regla: solo se pueden eliminar préstamos cerrados (devueltos).");
+    Console.WriteLine();
+
+    Prestamo? prestamo = AskLoanById();
+    if (prestamo == null) return;
+
+    if (prestamo.Estado != EstadoPrestamo.Devuelto)
     {
-        Header("Eliminar préstamo");
-        Console.WriteLine("Regla: solo se pueden eliminar préstamos cerrados (devueltos).");
-        Console.WriteLine();
-
-        Prestamo? prestamo = AskLoanById();
-        if (prestamo == null) return;
-
-        if (prestamo.Estado != EstadoPrestamo.Devuelto)
-        {
-            Pause("Solo se pueden eliminar préstamos cerrados (devueltos).");
-            return;
-        }
-
-        if (AskYesNo($"¿Eliminar el préstamo #{prestamo.Id}?"))
-        {
-            prestamoService.EliminarPrestamo(prestamo.Id);
-            Pause("Préstamo eliminado.");
-        }
-        else
-        {
-            Pause("Operación cancelada.");
-        }
+        Pause("Solo se pueden eliminar préstamos cerrados (devueltos).");
+        return;
     }
+
+    if (AskYesNo($"¿Eliminar el préstamo #{prestamo.Id}?"))
+    {
+        if (prestamoService.EliminarPrestamo(prestamo.Id))
+            Pause("Préstamo eliminado correctamente.");
+        else
+            Pause("No se pudo eliminar el préstamo.");
+    }
+    else
+    {
+        Pause("Operación cancelada.");
+    }
+}
 
     // ==============================
     // 4) BUSQUEDAS Y REPORTES
