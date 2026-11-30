@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -61,10 +61,11 @@ class Program
             Console.WriteLine("3. Préstamos");
             Console.WriteLine("4. Búsquedas y reportes");
             Console.WriteLine("5. Guardar / Cargar datos");
-            Console.WriteLine("6. Salir");
+            Console.WriteLine("6. Pruebas de modelos");
+            Console.WriteLine("7. Salir");
             Console.WriteLine("====================================");
 
-            int opcion = ReadOption("Seleccione una opción: ", 1, 6);
+            int opcion = ReadOption("Seleccione una opción: ", 1, 7);
 
             switch (opcion)
             {
@@ -73,7 +74,12 @@ class Program
                 case 3: ShowLoansMenu(); break;
                 case 4: ShowSearchReportsMenu(); break;
                 case 5: ShowPersistenceMenu(); break;
-                case 6: salir = ConfirmExitAndSave(); break;
+                case 6:
+                    Console.Clear();
+                    MostrarPruebasObjetos();
+                    Pause();
+                    break;
+                case 7: salir = ConfirmExitAndSave(); break;
             }
         }
     }
@@ -1085,8 +1091,8 @@ class Program
     static void MostrarPruebasObjetos()
     {
         Console.WriteLine("===== LIBROS =====");
-        Libro l1 = new Libro(1, "Cien años de soledad", "Gabriel García Márquez", "978-0307474728", 1967);
-        Libro l2 = new Libro(2, "El coronel no tiene quien le escriba", "Gabriel García Márquez", "978-0060753610", 1961);
+        Libro l1 = new Libro(1, "Cien años de soledad", "Gabriel García Márquez", "978-0307474728", 1967, "Novela");
+        Libro l2 = new Libro(2, "El coronel no tiene quien le escriba", "Gabriel García Márquez", "978-0060753610", 1961, "Realismo mágico");
 
         Console.WriteLine(l1.ResumenCorto());
         Console.WriteLine(l1.DetalleCompleto());
