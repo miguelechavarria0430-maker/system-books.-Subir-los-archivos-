@@ -1,89 +1,93 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using SystemBooks.Models;
+using SystemBooks.Repositories.Interfaces;
 
 namespace SystemBooks.Services;
 
 public class LibroService
 {
-    private readonly List<Libro> libros = new List<Libro>();
+    private readonly ILibroRepository repositorio;
+
+    public LibroService(ILibroRepository repositorio)
+    {
+        this.repositorio = repositorio
+            ?? throw new ArgumentNullException(nameof(repositorio));
+    }
 
     public void AgregarLibro(Libro libro)
     {
         if (libro == null)
             throw new ArgumentNullException(nameof(libro));
 
-        libros.Add(libro);
+        repositorio.Agregar(libro);
+    }
+
+    public bool ActualizarLibro(Libro libro)
+    {
+        if (libro == null)
+            throw new ArgumentNullException(nameof(libro));
+
+        return repositorio.Actualizar(libro);
     }
 
     public bool EliminarLibro(int id)
     {
-        Libro? libro = libros.FirstOrDefault(l => l.Id == id);
-
-        if (libro == null || !libro.Disponible)
-            return false;
-
-        return libros.Remove(libro);
+        return repositorio.Eliminar(id);
     }
 
     public List<Libro> ObtenerTodos()
     {
-        return libros.ToList();
+        return repositorio.ObtenerTodos();
     }
 
     public List<Libro> ObtenerDisponibles()
     {
-        return libros.Where(l => l.Disponible).ToList();
+        return repositorio.ObtenerDisponibles();
     }
 
     public List<Libro> ObtenerPrestados()
     {
-        return libros.Where(l => !l.Disponible).ToList();
+        return repositorio.ObtenerPrestados();
     }
 
     public Libro? BuscarPorId(int id)
     {
-        return libros.FirstOrDefault(l => l.Id == id);
+        return repositorio.BuscarPorId(id);
     }
 
     public Libro? BuscarPorISBN(string isbn)
     {
-        return libros.FirstOrDefault(l =>
-            l.ISBN.Equals(isbn, StringComparison.OrdinalIgnoreCase));
+        return repositorio.BuscarPorISBN(isbn);
     }
 
     public List<Libro> BuscarPorTitulo(string titulo)
     {
-        return libros.Where(l =>
-            l.Titulo.Contains(titulo, StringComparison.OrdinalIgnoreCase))
-            .ToList();
+        return repositorio.BuscarPorTitulo(titulo);
     }
 
     public List<Libro> BuscarPorAutor(string autor)
     {
-        return libros.Where(l =>
-            l.Autor.Contains(autor, StringComparison.OrdinalIgnoreCase))
-            .ToList();
+        return repositorio.BuscarPorAutor(autor);
     }
 
     public List<Libro> OrdenarPorTitulo()
     {
-        return libros.OrderBy(l => l.Titulo).ToList();
+        return repositorio.OrdenarPorTitulo();
     }
 
     public int TotalLibros()
     {
-        return libros.Count;
+        return repositorio.TotalLibros();
     }
 
     public int TotalDisponibles()
     {
-        return libros.Count(l => l.Disponible);
+        return repositorio.TotalDisponibles();
     }
 
     public int TotalPrestados()
     {
-        return libros.Count(l => !l.Disponible);
+        return repositorio.TotalPrestados();
     }
 }

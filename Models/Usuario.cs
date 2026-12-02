@@ -1,4 +1,4 @@
-namespace SystemBooks.Models;
+﻿namespace SystemBooks.Models;
 
 /// <summary>
 /// Representa a un usuario registrado en la biblioteca.
@@ -6,6 +6,7 @@ namespace SystemBooks.Models;
 public class Usuario
 {
     public int Id { get; set; }
+    public string Documento { get; set; }
     public string Nombre { get; set; }
     public string Correo { get; set; }
     public string Telefono { get; set; }
@@ -13,6 +14,7 @@ public class Usuario
 
     public Usuario()
     {
+        Documento = string.Empty;
         Nombre = string.Empty;
         Correo = string.Empty;
         Telefono = string.Empty;
@@ -20,8 +22,14 @@ public class Usuario
     }
 
     public Usuario(int id, string nombre, string correo, string telefono)
+        : this(id, string.Empty, nombre, correo, telefono)
+    {
+    }
+
+    public Usuario(int id, string documento, string nombre, string correo, string telefono)
     {
         Id = id;
+        Documento = documento;
         Nombre = nombre;
         Correo = correo;
         Telefono = telefono;
@@ -36,6 +44,7 @@ public class Usuario
     public string DetalleCompleto()
     {
         return $"ID: {Id}\n" +
+               $"Documento: {Documento}\n" +
                $"Nombre: {Nombre}\n" +
                $"Correo: {Correo}\n" +
                $"Telefono: {Telefono}\n" +

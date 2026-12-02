@@ -1,66 +1,57 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using SystemBooks.Models;
+using SystemBooks.Repositories.Interfaces;
 
 namespace SystemBooks.Services;
 
 public class UsuarioService
 {
-    private readonly List<Usuario> usuarios = new List<Usuario>();
+    private readonly IUsuarioRepository repositorio;
+
+    public UsuarioService(IUsuarioRepository repositorio)
+    {
+        this.repositorio = repositorio
+            ?? throw new ArgumentNullException(nameof(repositorio));
+    }
 
     public void AgregarUsuario(Usuario usuario)
     {
         if (usuario == null)
             throw new ArgumentNullException(nameof(usuario));
 
-        usuarios.Add(usuario);
+        repositorio.Agregar(usuario);
     }
 
-    public bool EliminarUsuario(int id)
+    public bool ActualizarUsuario(Usuario usuario)
     {
-        Usuario? usuario = usuarios.FirstOrDefault(u => u.Id == id);
-
         if (usuario == null)
-            return false;
+            throw new ArgumentNullException(nameof(usuario));
 
-        return usuarios.Remove(usuario);
+        return repositorio.Actualizar(usuario);
     }
 
-    public List<Usuario> ObtenerTodos()
-    {
-        return usuarios.ToList();
-    }
+    public bool EliminarUsuario(int id) =>
+        repositorio.Eliminar(id);
 
-    public Usuario? BuscarPorId(int id)
-    {
-        return usuarios.FirstOrDefault(u => u.Id == id);
-    }
+    public List<Usuario> ObtenerTodos() =>
+        repositorio.ObtenerTodos();
 
-    public List<Usuario> BuscarPorNombre(string nombre)
-    {
-        return usuarios.Where(u =>
-            u.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-    }
+    public Usuario? BuscarPorId(int id) =>
+        repositorio.BuscarPorId(id);
 
-    public List<Usuario> OrdenarPorNombre()
-    {
-        return usuarios.OrderBy(u => u.Nombre).ToList();
-    }
+    public List<Usuario> BuscarPorNombre(string nombre) =>
+        repositorio.BuscarPorNombre(nombre);
 
-    public int TotalUsuarios()
-    {
-        return usuarios.Count;
-    }
+    public List<Usuario> OrdenarPorNombre() =>
+        repositorio.OrdenarPorNombre();
 
-    public int TotalActivos()
-    {
-        return usuarios.Count(u => u.Activo);
-    }
+    public int TotalUsuarios() =>
+        repositorio.TotalUsuarios();
 
-    public int TotalInactivos()
-    {
-        return usuarios.Count(u => !u.Activo);
-    }
+    public int TotalActivos() =>
+        repositorio.TotalActivos();
+
+    public int TotalInactivos() =>
+        repositorio.TotalInactivos();
 }

@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using SystemBooks.Data;
+using SystemBooks.Repositories;
 using SystemBooks.Models;
 using SystemBooks.Services;
 
@@ -12,11 +14,11 @@ class Program
     // ==============================
     // SERVICIOS Y CONTADORES DE ID
     // ==============================
-    static readonly LibroService libroService = new LibroService();
-    static readonly UsuarioService usuarioService = new UsuarioService();
-    static readonly PrestamoService prestamoService = new PrestamoService();
-    static int siguienteIdLibro = 1;
     static int siguienteIdUsuario = 1;
+    static readonly LibroService libroService = new LibroService(new LibroRepository());
+    static readonly UsuarioService usuarioService = new UsuarioService(new UsuarioRepository());
+    static readonly PrestamoService prestamoService =
+        new PrestamoService(new PrestamoRepository());
 
     static void Main(string[] args)
     {
@@ -37,6 +39,16 @@ class Program
         if (args.Length > 0 && args[0] == "--array-vs-list")
         {
             CompararArrayVsList();
+            return;
+        }
+        try
+        {
+            Database.Initialize();
+            Console.WriteLine("Base de datos SQLite inicializada correctamente.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al inicializar la base de datos: {ex.Message}");
             return;
         }
 
@@ -204,9 +216,9 @@ class Program
             return;
         }
 
-        Libro nuevo = new Libro(siguienteIdLibro, titulo, autor, isbn, anio);
+        Libro nuevo = new Libro(0, titulo, autor, isbn, anio);
         libroService.AgregarLibro(nuevo);
-        siguienteIdLibro++;
+
 
         Console.WriteLine();
         Console.WriteLine("Libro registrado correctamente:");
@@ -1145,3 +1157,8 @@ class Program
         Console.WriteLine("- Por eso los Services usan List<T> para gestionar los datos.");
     }
 }
+
+
+
+
+
